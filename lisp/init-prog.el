@@ -53,7 +53,7 @@
       ;; Built into Emacs 31+
       (use-package treesit
         :ensure nil
-        :custom (treesit-enabled-modes '(not rust-mode markdown-mode)))
+        :custom (treesit-enabled-modes t))
     ;; Automatic Tree-sitter grammar management
     (use-package treesit-auto
       :defines treesit-auto-langs
@@ -106,7 +106,6 @@
 ;; ---------------------------------------------------------------------------
 ;; Miscellaneous Programming Modes
 ;; ---------------------------------------------------------------------------
-(use-package cask-mode)
 (use-package cmake-mode)
 (use-package csv-mode)
 (use-package cue-sheet-mode)
@@ -122,7 +121,10 @@
     (progn
       (use-package julia-ts-mode)
       (use-package mermaid-ts-mode
-        :mode ("\\.mmd\\'"))
+        :mode ("\\.mmd\\'")
+        :config (add-to-list 'treesit-language-source-alist
+                             '(mermaid "https://github.com/monaqa/tree-sitter-mermaid")
+                             t))
       (use-package scala-ts-mode)
       (use-package swift-ts-mode
         :mode ("\\.swift\\'"))

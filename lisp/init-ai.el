@@ -129,15 +129,22 @@
         (defun centaur-review-commit ()
           "Send the commit at point to agent-shell for review."
           (interactive)
-          (if-let* ((commit (magit-commit-p (magit-thing-at-point 'git-revision t))))
+          (if-let* ((rev (magit-commit-at-point))
+                    ((magit-commit-p rev)))
               (agent-shell-insert
                :submit t
-               :text (format "Review commit: %s" commit))
+               :text (format "Review commit: %s" rev))
             (user-error "No magit commit at point")))
 
         (bind-keys :map magit-mode-map
           ("C-c C-g" . centaur-generate-commit)
-          ("C-c C-r" . centaur-review-commit))))))
+          ("C-c C-r" . centaur-review-commit)))))
+
+  (use-package agent-shell-consult
+    :after agent-shell
+    :bind (("C-c q b" . agent-shell-consult)
+           (:map agent-shell-mode-map
+            ("C-z b" . agent-shell-consult)))))
 
 (provide 'init-ai)
 
